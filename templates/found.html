@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Found Item - FindLoop</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>FindLoop</h1>
+    <p>Help reconnect lost belongings with their owners</p>
+</header>
+
+<div class="container">
+    <div class="card">
+        <h2>Report a Found Item</h2>
+        <p>Please provide the details of the item you found.</p>
+
+        <form method="POST" action="/found" enctype="multipart/form-data">
+
+            <label>Item Name</label>
+            <input type="text" name="item_name"
+                   placeholder="Enter item name" required>
+
+            <label>Item Description</label>
+            <textarea name="description"
+                      placeholder="Describe the found item"
+                      required></textarea>
+
+            <label>Found Location</label>
+            <input type="text" name="location"
+                   placeholder="Where did you find it?" required>
+
+            <label>Found Date</label>
+            <input type="date" name="item_date" required>
+
+            <label>Contact Number</label>
+            <input type="tel" name="contact"
+                   placeholder="Enter contact number" required>
+
+            <label>Upload Item Photo (Optional)</label>
+            <input type="file" name="image"
+                   accept=".jpg,.jpeg,.png,.webp">
+
+            <button type="submit">Submit Found Item Report</button>
+
+        </form>
+
+        <p style="text-align:center; margin-top:20px;">
+            <a href="/">← Back to Home</a>
+        </p>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 FindLoop | Smart Lost and Found Management System</p>
+</footer>
+
+</body>
+</html>

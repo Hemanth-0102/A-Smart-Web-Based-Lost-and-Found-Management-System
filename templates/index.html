@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FindLoop - Lost and Found</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .navbar h1 {
+            color: white;
+            margin: 0;
+        }
+
+        .nav-links a {
+            color: white;
+            margin-left: 18px;
+            font-weight: 600;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 65px 25px;
+            background: linear-gradient(135deg, #eaf2ff, #ffffff);
+            border-radius: 18px;
+            margin-bottom: 35px;
+        }
+
+        .hero h2 {
+            font-size: 38px;
+            color: #142b55;
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin: 15px auto 25px;
+            color: #53647d;
+            font-size: 17px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+            margin: 30px 0;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 28px;
+            border-radius: 14px;
+            text-align: center;
+            border: 1px solid #e5eaf3;
+            box-shadow: 0 5px 18px rgba(20,40,80,0.06);
+        }
+
+        .feature-card h3 {
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: #64748b;
+        }
+
+        .mission {
+            background: #142b55;
+            color: white;
+            text-align: center;
+            padding: 35px;
+            border-radius: 16px;
+            margin-top: 35px;
+        }
+
+        .mission h2 {
+            color: white;
+        }
+
+        .mission p {
+            color: #dbeafe;
+        }
+
+        .admin-section {
+            text-align: center;
+            padding: 25px;
+            margin-top: 25px;
+        }
+
+        @media(max-width: 600px) {
+            .navbar {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .nav-links a {
+                display: inline-block;
+                margin: 8px;
+            }
+
+            .hero h2 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="navbar">
+        <h1>FindLoop</h1>
+
+        <div class="nav-links">
+            {% if session.get('user_id') %}
+                <span>Welcome, {{ session.get('user_name') }}!</span>
+                <a href="{{ url_for('logout') }}">Logout</a>
+            {% else %}
+                <a href="{{ url_for('login') }}">Login</a>
+                <a href="{{ url_for('register') }}">Register</a>
+            {% endif %}
+        </div>
+    </div>
+</header>
+
+<div class="container">
+
+    <section class="hero">
+        <h2>Welcome to FindLoop</h2>
+
+        <p>
+            Lost something important? Found something that belongs to someone?
+            FindLoop helps people reconnect with their belongings through a
+            simple and organized platform.
+        </p>
+
+        {% if session.get('user_id') %}
+            <a class="btn" href="{{ url_for('lost') }}">Report Lost Item</a>
+            <a class="btn" href="{{ url_for('found') }}">Report Found Item</a>
+        {% else %}
+            <a class="btn" href="{{ url_for('login') }}">Get Started</a>
+        {% endif %}
+
+        <a class="btn" href="{{ url_for('items') }}">Search Items</a>
+    </section>
+
+    <h2 style="text-align:center;">What You Can Do</h2>
+
+    <section class="features">
+
+        <div class="feature-card">
+            <h3>Report Lost Items</h3>
+            <p>Submit details about belongings you have lost.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Report Found Items</h3>
+            <p>Help others by reporting items you have found.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Smart Search</h3>
+            <p>Search items using their name, location or description.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Claim Requests</h3>
+            <p>Submit a request to claim an item that belongs to you.</p>
+        </div>
+
+    </section>
+
+    <section class="mission">
+        <h2>Our Mission</h2>
+        <p>
+            Our mission is to reconnect people with their lost belongings
+            through a simple, reliable and user-friendly web platform.
+        </p>
+    </section>
+
+    <section class="admin-section">
+        <h2>Admin Panel</h2>
+        <p>Manage lost and found reports and claim requests.</p>
+        <a class="btn" href="{{ url_for('admin') }}">Admin Dashboard</a>
+    </section>
+
+</div>
+
+<footer>
+    <p>© 2026 FindLoop | Smart Lost and Found Management System</p>
+</footer>
+
+</body>
+</html>

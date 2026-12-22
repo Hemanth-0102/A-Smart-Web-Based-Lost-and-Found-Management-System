@@ -1,0 +1,206 @@
+
+/* ===== FindLoop Professional UI ===== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f4f7fc;
+    color: #263248;
+    line-height: 1.6;
+}
+
+/* Main Header */
+
+header {
+    background: linear-gradient(135deg, #101f46, #2456a6);
+    color: white;
+    padding: 25px 8%;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+}
+
+header h1 {
+    font-size: 30px;
+    font-weight: 700;
+}
+
+header p {
+    color: #dbeafe;
+    margin-top: 5px;
+}
+
+/* Main Container */
+
+.container {
+    width: 85%;
+    max-width: 1100px;
+    margin: 40px auto;
+}
+
+/* Headings */
+
+h1, h2, h3 {
+    margin-bottom: 15px;
+    color: #172b4d;
+}
+
+p {
+    margin-bottom: 12px;
+}
+
+/* Cards */
+
+.card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 22px;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(20, 40, 80, 0.07);
+    border: 1px solid #e8edf5;
+}
+
+/* Buttons and Links */
+
+button,
+.btn,
+input[type="submit"] {
+    display: inline-block;
+    background: #2563eb;
+    color: white;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    margin: 6px 4px;
+    transition: 0.3s;
+}
+
+button:hover,
+.btn:hover,
+input[type="submit"]:hover {
+    background: #1747b5;
+    transform: translateY(-2px);
+}
+
+/* Form Fields */
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 13px;
+    margin: 9px 0 17px;
+    border: 1px solid #d4dce9;
+    border-radius: 8px;
+    font-size: 15px;
+    background: #fff;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
+}
+
+label {
+    font-weight: 600;
+    color: #344563;
+}
+
+/* Item Images */
+
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    margin: 10px 0;
+}
+
+/* Navigation Links */
+
+a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Dashboard Statistics */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+}
+
+.stat-card {
+    background: linear-gradient(135deg, #ffffff, #edf4ff);
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(20,40,80,0.06);
+}
+
+.stat-card h2 {
+    color: #2563eb;
+    font-size: 32px;
+}
+
+/* Search Section */
+
+.search-box {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(20,40,80,0.06);
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+    background: #101f46;
+    color: white;
+}
+
+/* Mobile Responsive Design */
+
+@media (max-width: 768px) {
+    header {
+        padding: 20px 5%;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+
+    .container {
+        width: 92%;
+        margin: 25px auto;
+    }
+
+    button,
+    .btn,
+    input[type="submit"] {
+        width: 100%;
+        margin: 6px 0;
+    }
+
+    .card {
+        padding: 18px;
+    }
+}

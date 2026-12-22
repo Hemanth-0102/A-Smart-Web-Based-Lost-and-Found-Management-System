@@ -1,0 +1,395 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FindLoop | Admin Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        body {
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .admin-header {
+            background: linear-gradient(135deg, #172554, #2563eb);
+            color: white;
+            padding: 35px 20px;
+            text-align: center;
+            border-radius: 0 0 22px 22px;
+        }
+
+        .admin-header h1 {
+            margin-bottom: 8px;
+            font-size: 30px;
+        }
+
+        .admin-header p {
+            color: #dbeafe;
+        }
+
+        .admin-container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 18px;
+        }
+
+        .section {
+            background: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px #0f172a0d;
+        }
+
+        .section h2 {
+            margin-bottom: 22px;
+            color: #1e3a8a;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 18px;
+        }
+
+        .stat-card {
+            padding: 25px 15px;
+            text-align: center;
+            border-radius: 14px;
+            background: #eff6ff;
+            border: 1px solid #dbeafe;
+        }
+
+        .stat-card:nth-child(2) {
+            background: #fff7ed;
+            border-color: #fed7aa;
+        }
+
+        .stat-card:nth-child(3) {
+            background: #ecfdf5;
+            border-color: #bbf7d0;
+        }
+
+        .stat-card h3 {
+            font-size: 34px;
+            color: #2563eb;
+            margin-bottom: 8px;
+        }
+
+        .stat-card p {
+            font-weight: 600;
+            color: #475569;
+        }
+
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+        }
+
+        .report-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            padding: 20px;
+            border-radius: 14px;
+            margin-bottom: 15px;
+        }
+
+        .report-card h3 {
+            color: #1e40af;
+            font-size: 21px;
+            margin-bottom: 10px;
+        }
+
+        .report-card p {
+            margin: 9px 0;
+            color: #475569;
+            overflow-wrap: anywhere;
+        }
+
+        .status {
+            display: inline-block;
+            background: #dbeafe;
+            color: #1d4ed8 !important;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .item-photo {
+            width: 100%;
+            max-width: 230px;
+            height: 170px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin: 12px 0;
+        }
+
+        .claim-status {
+            font-weight: bold;
+            color: #334155;
+            margin: 13px 0;
+        }
+
+        button {
+            border: none;
+            padding: 10px 14px;
+            border-radius: 8px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 5px 3px 5px 0;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
+        .approve, .returned {
+            background: #15803d;
+        }
+
+        .reject {
+            background: #dc2626;
+        }
+
+        .not-returned {
+            background: #64748b;
+        }
+
+        .empty-message {
+            padding: 20px;
+            text-align: center;
+            background: #f8fafc;
+            border-radius: 10px;
+            color: #64748b;
+        }
+
+        .back-home {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            padding: 12px 22px;
+            border-radius: 9px;
+            font-weight: bold;
+        }
+
+        .back-home:hover {
+            background: #1d4ed8;
+        }
+
+        .admin-footer {
+            text-align: center;
+            color: #64748b;
+            padding: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .admin-header h1 {
+                font-size: 24px;
+            }
+
+            .section {
+                padding: 17px;
+            }
+
+            button {
+                margin-bottom: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="admin-header">
+    <h1>FindLoop Admin Dashboard</h1>
+    <p>Manage Reports, Claims and Returned Items</p>
+</header>
+
+<main class="admin-container">
+
+    <!-- Dashboard Statistics -->
+    <section class="section">
+        <h2>Dashboard Overview</h2>
+
+        <div class="dashboard">
+
+            <div class="stat-card">
+                <h3>{{ total }}</h3>
+                <p>Total Reports</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>{{ lost_count }}</h3>
+                <p>Lost Items</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>{{ found_count }}</h3>
+                <p>Found Items</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- All Reports -->
+    <section class="section">
+        <h2>All Item Reports</h2>
+
+        <div class="report-grid">
+
+            {% for item in items %}
+
+            <div class="report-card">
+
+                <h3>{{ item['item_name'] }}</h3>
+
+                <p class="status">
+                    {{ item['item_type'] }} Item
+                </p>
+
+                {% if item['image'] %}
+                    <img
+                        src="{{ url_for('uploaded_file', filename=item['image']) }}"
+                        alt="Item Photo"
+                        class="item-photo"
+                    >
+                {% else %}
+                    <p>No photo uploaded.</p>
+                {% endif %}
+
+                <p><strong>Description:</strong>
+                    {{ item['description'] }}</p>
+
+                <p><strong>Location:</strong>
+                    {{ item['location'] }}</p>
+
+                <p><strong>Date:</strong>
+                    {{ item['item_date'] }}</p>
+
+                {% if item['item_type'] == 'Found' %}
+
+                    <p class="claim-status">
+                        Return Status:
+                        {{ item['return_status'] or 'Not Returned' }}
+                    </p>
+
+                    <form method="POST"
+                          action="{{ url_for('update_return', item_id=item['id']) }}">
+
+                        <button type="submit"
+                                name="return_status"
+                                value="Returned"
+                                class="returned">
+                            Mark as Returned
+                        </button>
+
+                        <button type="submit"
+                                name="return_status"
+                                value="Not Returned"
+                                class="not-returned">
+                            Mark as Not Returned
+                        </button>
+
+                    </form>
+
+                {% endif %}
+
+            </div>
+
+            {% else %}
+
+                <p class="empty-message">No reports available.</p>
+
+            {% endfor %}
+
+        </div>
+    </section>
+
+    <!-- Claim Requests -->
+    <section class="section">
+        <h2>Claim Requests</h2>
+
+        {% for claim in claims %}
+
+        <div class="report-card">
+
+            <h3>{{ claim['item_name'] }}</h3>
+
+            <p>
+                <strong>Claimant Name:</strong>
+                {{ claim['claimant_name'] }}
+            </p>
+
+            <p>
+                <strong>Contact:</strong>
+                {{ claim['claimant_contact'] }}
+            </p>
+
+            <p>
+                <strong>Reason:</strong>
+                {{ claim['message'] }}
+            </p>
+
+            <p>
+                <strong>Request Date:</strong>
+                {{ claim['claim_date'] }}
+            </p>
+
+            <p class="claim-status">
+                Status: {{ claim['status'] or 'Pending' }}
+            </p>
+
+            {% if claim['status'] == 'Pending' %}
+
+                <form method="POST"
+                      action="{{ url_for('update_claim', claim_id=claim['id'], status='Approved') }}"
+                      style="display:inline;">
+
+                    <button type="submit" class="approve">
+                        Approve
+                    </button>
+
+                </form>
+
+                <form method="POST"
+                      action="{{ url_for('update_claim', claim_id=claim['id'], status='Rejected') }}"
+                      style="display:inline;">
+
+                    <button type="submit" class="reject">
+                        Reject
+                    </button>
+
+                </form>
+
+            {% endif %}
+
+        </div>
+
+        {% else %}
+
+            <p class="empty-message">No claim requests available.</p>
+
+        {% endfor %}
+
+    </section>
+
+    <!-- Back to Home -->
+    <section class="section" style="text-align:center;">
+        <a href="/" class="back-home">← Back to Home</a>
+    </section>
+
+</main>
+
+<footer class="admin-footer">
+    <p>© 2026 FindLoop | Smart Lost and Found Management System</p>
+</footer>
+
+</body>
+</html>

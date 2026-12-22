@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FindLoop - Smart Search</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .page-heading {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .search-panel {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 18px rgba(20,40,80,0.06);
+        }
+
+        .search-form {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .search-form input {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .results-heading {
+            margin: 30px 0 18px;
+        }
+
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 22px;
+        }
+
+        .item-card {
+            background: white;
+            border: 1px solid #e5eaf3;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 18px rgba(20,40,80,0.06);
+            transition: 0.3s;
+        }
+
+        .item-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 9px 24px rgba(20,40,80,0.12);
+        }
+
+        .item-card h3 {
+            font-size: 21px;
+            color: #172b4d;
+        }
+
+        .item-type {
+            display: inline-block;
+            padding: 5px 12px;
+            background: #eaf2ff;
+            color: #2456a6;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            margin: 5px 0 12px;
+        }
+
+        .item-photo {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin: 10px 0;
+        }
+
+        .item-details {
+            color: #52627a;
+            font-size: 14px;
+            margin-top: 12px;
+        }
+
+        .item-details p {
+            margin: 8px 0;
+        }
+
+        .claim-button {
+            display: block;
+            text-align: center;
+            background: #2563eb;
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 16px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .claim-button:hover {
+            background: #1747b5;
+            text-decoration: none;
+        }
+
+        .returned {
+            color: #16834b;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .empty-result {
+            background: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 12px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 18px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>FindLoop</h1>
+    <p>Smart Lost and Found Search</p>
+</header>
+
+<div class="container">
+
+    <div class="page-heading">
+        <h2>Find Your Lost Belongings</h2>
+        <p>Search for lost and found items quickly and easily.</p>
+    </div>
+
+    <div class="search-panel">
+
+        <h2>Smart Search</h2>
+
+        <p>Search using item name, location or description.</p>
+
+        <form method="GET" action="{{ url_for('items') }}" class="search-form">
+
+            <input
+                type="text"
+                name="search"
+                placeholder="Search items..."
+                value="{{ search }}"
+            >
+
+            <button type="submit">Search</button>
+
+        </form>
+
+        <a href="/" class="back-link">
+            ← Back to Home
+        </a>
+
+    </div>
+
+    <div class="results-heading">
+        <h2>Search Results</h2>
+
+        {% if search %}
+            <p>Showing results for: <strong>{{ search }}</strong></p>
+        {% else %}
+            <p>Explore all reported items.</p>
+        {% endif %}
+    </div>
+
+    {% if items %}
+
+        <div class="items-grid">
+
+            {% for item in items %}
+
+            <div class="item-card">
+
+                <h3>{{ item['item_name'] }}</h3>
+
+                <span class="item-type">
+                    {{ item['item_type'] }} Item
+                </span>
+
+                {% if item['image'] %}
+                    <img
+                        src="{{ url_for('uploaded_file', filename=item['image']) }}"
+                        alt="Photo of {{ item['item_name'] }}"
+                        class="item-photo"
+                    >
+                {% else %}
+                    <p>No photo uploaded.</p>
+                {% endif %}
+
+                <div class="item-details">
+
+                    <p>
+                        <strong>Description:</strong>
+                        {{ item['description'] }}
+                    </p>
+
+                    <p>
+                        <strong>Location:</strong>
+                        {{ item['location'] }}
+                    </p>
+
+                    <p>
+                        <strong>Date:</strong>
+                        {{ item['item_date'] }}
+                    </p>
+
+                </div>
+
+                {% if item['item_type'] == 'Found' %}
+
+                    {% if item['return_status'] != 'Returned' %}
+
+                        <a
+                            href="{{ url_for('claim', item_id=item['id']) }}"
+                            class="claim-button"
+                        >
+                            Claim This Item
+                        </a>
+
+                    {% else %}
+
+                        <p class="returned">✓ Item Already Returned</p>
+
+                    {% endif %}
+
+                {% endif %}
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-result">
+            <h3>No Matching Items Found</h3>
+            <p>Try searching with another item name or location.</p>
+        </div>
+
+    {% endif %}
+
+</div>
+
+<footer>
+    <p>© 2026 FindLoop | Smart Lost and Found Management System</p>
+</footer>
+
+</body>
+</html>

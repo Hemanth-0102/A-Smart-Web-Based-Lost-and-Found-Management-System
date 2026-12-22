@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claim Item - FindLoop</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>Claim Your Item</h1>
+    <p>Submit a request to claim this found item</p>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2>Found Item Details</h2>
+
+        <h3>{{ item['item_name'] }}</h3>
+        <p><strong>Description:</strong> {{ item['description'] }}</p>
+        <p><strong>Location:</strong> {{ item['location'] }}</p>
+        <p><strong>Date:</strong> {{ item['item_date'] }}</p>
+    </div>
+
+    <div class="card">
+        <h2>Claim Request Form</h2>
+
+        <form method="POST">
+
+            <label>Your Name</label><br>
+            <input type="text" name="claimant_name" required><br><br>
+
+            <label>Your Contact Number</label><br>
+            <input type="tel" name="claimant_contact" required><br><br>
+
+            <label>Why is this item yours?</label><br>
+            <textarea name="message" rows="4" required></textarea><br><br>
+
+            <button type="submit">Submit Claim Request</button>
+
+        </form>
+    </div>
+
+    <a href="/items">Back to Items</a>
+
+</div>
+
+</body>
+</html>

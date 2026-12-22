@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FindLoop | Report Lost Item</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #eff6ff;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #172554, #2563eb);
+            color: white;
+            text-align: center;
+            padding: 35px 15px;
+        }
+
+        .page-header h1 {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .page-header p {
+            color: #dbeafe;
+        }
+
+        .form-container {
+            max-width: 650px;
+            margin: 35px auto;
+            padding: 0 18px;
+        }
+
+        .form-card {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px #1e40af12;
+        }
+
+        .form-card h2 {
+            color: #1e3a8a;
+            margin-bottom: 10px;
+        }
+
+        .form-description {
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+
+        .form-card label {
+            display: block;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 8px;
+        }
+
+        .form-card input,
+        .form-card textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 9px;
+            font-size: 15px;
+            margin-bottom: 20px;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .form-card input:focus,
+        .form-card textarea:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px #2563eb18;
+        }
+
+        .form-card textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .form-card input[type="file"] {
+            background: #f8fafc;
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 14px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-button:hover {
+            background: #1d4ed8;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            color: #2563eb;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .page-footer {
+            text-align: center;
+            padding: 20px;
+            color: #64748b;
+        }
+
+        @media (max-width: 500px) {
+            .form-card {
+                padding: 22px;
+            }
+
+            .page-header h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="page-header">
+    <h1>Report Lost Item</h1>
+    <p>Help us find your lost belonging</p>
+</header>
+
+<main class="form-container">
+
+    <div class="form-card">
+
+        <h2>Lost Item Details</h2>
+        <p class="form-description">
+            Enter the details below so others can help you find your item.
+        </p>
+
+        <form method="POST" action="/lost" enctype="multipart/form-data">
+
+            <label for="item_name">Item Name</label>
+            <input
+                type="text"
+                id="item_name"
+                name="item_name"
+                placeholder="Example: Watch, Mobile Phone, Bag"
+                required
+            >
+
+            <label for="description">Item Description</label>
+            <textarea
+                id="description"
+                name="description"
+                placeholder="Describe your lost item..."
+                required
+            ></textarea>
+
+            <label for="location">Lost Location</label>
+            <input
+                type="text"
+                id="location"
+                name="location"
+                placeholder="Where did you lose the item?"
+                required
+            >
+
+            <label for="item_date">Lost Date</label>
+            <input
+                type="date"
+                id="item_date"
+                name="item_date"
+                required
+            >
+
+            <label for="contact">Contact Number</label>
+            <input
+                type="tel"
+                id="contact"
+                name="contact"
+                placeholder="Enter your contact number"
+                required
+            >
+
+            <label for="image">Upload Item Photo (Optional)</label>
+            <input
+                type="file"
+                id="image"
+                name="image"
+                accept=".jpg,.jpeg,.png,.webp"
+            >
+
+            <button type="submit" class="submit-button">
+                Submit Lost Item Report
+            </button>
+
+        </form>
+
+        <a href="/" class="back-link">← Back to Home</a>
+
+    </div>
+
+</main>
+
+<footer class="page-footer">
+    <p>© 2026 FindLoop | Smart Lost and Found Management System</p>
+</footer>
+
+</body>
+</html>
